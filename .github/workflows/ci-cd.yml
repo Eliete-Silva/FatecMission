@@ -26,10 +26,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
-          cache-dependency-path: |
-            Backend/package-lock.json
-            meu-app/package-lock.json
 
       - name: Instalar dependências e validar Backend
         working-directory: Backend
@@ -40,8 +36,11 @@ jobs:
       - name: Instalar dependências e buildar meu-app
         working-directory: meu-app
         run: |
-          npm ci
+          npm install
           npm run build
+          if [ -d "build" ] && [ ! -d "dist" ]; then
+            cp -r build dist
+          fi
 
       - name: Carregar artefato do build de meu-app
         uses: actions/upload-pages-artifact@v3
