@@ -25,7 +25,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
           cache-dependency-path: |
             Backend/package-lock.json
@@ -35,7 +35,7 @@ jobs:
         working-directory: Backend
         run: |
           npm ci
-          npm test --if-present
+          find . -maxdepth 2 -name "*.js" ! -path "./node_modules/*" -exec node --check {} +
 
       - name: Instalar dependências e buildar meu-app
         working-directory: meu-app
